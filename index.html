@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOJO Space - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f5f5f5;
+            color: #0f1110;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .logo {
+            width: 130px;
+            height: 32px;
+            background: linear-gradient(135deg, #00dc82 0%, #7ae6a6 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .user-selector {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7ae6a6 0%, #00dc82 100%);
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .chevron {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            gap: 24px;
+            padding: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sidebar {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, #00dc82 0%, #7ae6a6 100%);
+            border-radius: 16px;
+            padding: 40px 50px;
+            position: relative;
+            overflow: hidden;
+            height: 253px;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            max-width: 565px;
+        }
+
+        .welcome-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .welcome-description {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .welcome-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: black;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 32px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .dot.active {
+            background: white;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            height: 150px;
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .kpi-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4d4d4d;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f1110;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .delta {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .delta.positive {
+            color: #00dc82;
+            background: rgba(0, 220, 130, 0.1);
+        }
+
+        .delta.negative {
+            color: #ff4444;
+            background: rgba(255, 68, 68, 0.1);
+        }
+
+        .kpi-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .breakdown-bar {
+            height: 8px;
+            border-radius: 4px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .breakdown-segment {
+            height: 100%;
+        }
+
+        .breakdown-segment.active {
+            background: #7ae6a6;
+        }
+
+        .breakdown-segment.inactive {
+            background: #e0e0e0;
+        }
+
+        .breakdown-labels {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #4d4d4d;
+        }
+
+        /* Chart Widget */
+        .widget {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .widget-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .widget-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .chart-container {
+            padding: 16px 0;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            height: 200px;
+            margin-bottom: 24px;
+        }
+
+        .bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bar-value {
+            font-size: 12px;
+            font-weight: 600;
+            color: #0f1110;
+        }
+
+        .bars {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            width: 100%;
+            height: 150px;
+        }
+
+        .bar {
+            border-radius: 4px;
+            min-height: 4px;
+        }
+
+        .bar-1 { background: #7ae6a6; }
+        .bar-2 { background: #00dc82; }
+        .bar-3 { background: #ff6b9d; }
+        .bar-4 { background: #c084fc; }
+
+        .chart-legend {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Sidebar */
+        .sidebar-section {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #0f1110;
+        }
+
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-card {
+            padding: 16px;
+            border: 1px solid #ebebeb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: #00dc82;
+            box-shadow: 0 2px 8px rgba(0, 220, 130, 0.1);
+        }
+
+        .product-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 14px;
+        }
+
+        .product-name {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .product-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-stat-label {
+            font-size: 12px;
+            color: #4d4d4d;
+        }
+
+        .product-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .release-note {
+            padding: 16px;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .release-note:last-child {
+            border-bottom: none;
+        }
+
+        .release-note-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .release-note-title {
+            font-size: 14px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .release-note-badge {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00dc82;
+        }
+
+        .release-note-description {
+            font-size: 12px;
+            color: #4d4d4d;
+            margin-left: 44px;
+        }
+
+        .knowledge-item {
+            padding: 12px;
+            border-bottom: 1px solid #ebebeb;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .knowledge-item:hover {
+            background: #f9f9f9;
+        }
+
+        .knowledge-item:last-child {
+            border-bottom: none;
+        }
+
+        .knowledge-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .knowledge-meta {
+            font-size: 12px;
+            color: #4d4d4d;
+        }
+
+        .view-all {
+            text-align: center;
+            padding: 12px;
+            color: #00dc82;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            border-top: 1px solid #ebebeb;
+            padding: 24px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4d4d4d;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-link:hover {
+            color: #0f1110;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">mojocx</div>
+        <div class="user-selector">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <div class="avatar"></div>
+                <span class="user-name">Cameron Williamson</span>
+            </div>
+            <div class="chevron">▼</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-layout">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">Welcome to MOJO Space</h1>
+                        <p class="welcome-description">
+                            Your central hub for all MOJO applications, knowledge resources, and data spaces. 
+                            Explore the latest updates and tools to enhance your productivity.
+                        </p>
+                        <div class="welcome-buttons">
+                            <button class="btn-primary">Explore Spaces</button>
+                            <button class="btn-secondary">View Tutorials</button>
+                        </div>
+                    </div>
+                    <div class="carousel-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Flows</span>
+                        </div>
+                        <div class="kpi-value">
+                            124
+                            <span class="delta positive">+4</span>
+                        </div>
+                        <div class="kpi-breakdown">
+                            <div class="breakdown-bar">
+                                <div class="breakdown-segment active" style="width: 68%;"></div>
+                                <div class="breakdown-segment inactive" style="width: 32%;"></div>
+                            </div>
+                            <div class="breakdown-labels">
+                                <span>Active - 84</span>
+                                <span>Inactive - 40</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Coaching sessions</span>
+                        </div>
+                        <div class="kpi-value">
+                            124
+                            <span class="delta positive">+12</span>
+                        </div>
+                        <div class="kpi-breakdown">
+                            <div class="breakdown-bar">
+                                <div class="breakdown-segment active" style="width: 68%;"></div>
+                                <div class="breakdown-segment inactive" style="width: 32%;"></div>
+                            </div>
+                            <div class="breakdown-labels">
+                                <span>Completed - 84</span>
+                                <span>Upcoming - 40</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Scorecards</span>
+                        </div>
+                        <div class="kpi-value">
+                            68
+                            <span class="delta negative">-3</span>
+                        </div>
+                        <div class="kpi-breakdown">
+                            <div class="breakdown-bar">
+                                <div class="breakdown-segment active" style="width: 74%;"></div>
+                                <div class="breakdown-segment inactive" style="width: 26%;"></div>
+                            </div>
+                            <div class="breakdown-labels">
+                                <span>Active - 50</span>
+                                <span>Inactive - 18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Usage Chart -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2 class="widget-title">Platform usage</h2>
+                        <div class="widget-controls">
+                            <select style="padding: 8px 12px; border: 1px solid #ebebeb; border-radius: 8px; font-size: 14px;">
+                                <option>Space 1</option>
+                            </select>
+                            <div style="display: flex; gap: 4px;">
+                                <button style="padding: 8px 16px; border: 1px solid #ebebeb; background: white; border-radius: 8px; font-size: 14px; cursor: pointer;">Daily</button>
+                                <button style="padding: 8px 16px; border: 1px solid #ebebeb; background: #00dc82; color: white; border-radius: 8px; font-size: 14px; cursor: pointer;">Weekly</button>
+                                <button style="padding: 8px 16px; border: 1px solid #ebebeb; background: white; border-radius: 8px; font-size: 14px; cursor: pointer;">Monthly</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            <div class="bar-group">
+                                <div class="bar-value">789</div>
+                                <div class="bars">
+                                    <div class="bar bar-1" style="height: 35%;"></div>
+                                    <div class="bar bar-2" style="height: 27%;"></div>
+                                    <div class="bar bar-3" style="height: 27%;"></div>
+                                    <div class="bar bar-4" style="height: 38%;"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #4d4d4d;">M</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-value">850</div>
+                                <div class="bars">
+                                    <div class="bar bar-1" style="height: 18%;"></div>
+                                    <div class="bar bar-2" style="height: 27%;"></div>
+                                    <div class="bar bar-3" style="height: 90%;"></div>
+                                    <div class="bar bar-4" style="height: 58%;"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #4d4d4d;">T</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-value">423</div>
+                                <div class="bars">
+                                    <div class="bar bar-1" style="height: 22%;"></div>
+                                    <div class="bar bar-2" style="height: 5%;"></div>
+                                    <div class="bar bar-3" style="height: 27%;"></div>
+                                    <div class="bar bar-4" style="height: 31%;"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #4d4d4d;">W</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-value">1k</div>
+                                <div class="bars">
+                                    <div class="bar bar-1" style="height: 51%;"></div>
+                                    <div class="bar bar-2" style="height: 53%;"></div>
+                                    <div class="bar bar-3" style="height: 67%;"></div>
+                                    <div class="bar bar-4" style="height: 51%;"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #4d4d4d;">T</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-value">800</div>
+                                <div class="bars">
+                                    <div class="bar bar-1" style="height: 75%;"></div>
+                                    <div class="bar bar-2" style="height: 27%;"></div>
+                                    <div class="bar bar-3" style="height: 27%;"></div>
+                                    <div class="bar bar-4" style="height: 33%;"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #4d4d4d;">F</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-value">792</div>
+                                <div class="bars">
+                                    <div class="bar bar-1" style="height: 18%;"></div>
+                                    <div class="bar bar-2" style="height: 90%;"></div>
+                                    <div class="bar bar-3" style="height: 27%;"></div>
+                                    <div class="bar bar-4" style="height: 19%;"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #4d4d4d;">S</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-value">450</div>
+                                <div class="bars">
+                                    <div class="bar bar-1" style="height: 14%;"></div>
+                                    <div class="bar bar-2" style="height: 14%;"></div>
+                                    <div class="bar bar-3" style="height: 14%;"></div>
+                                    <div class="bar bar-4" style="height: 52%;"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #4d4d4d;">S</div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #7ae6a6;"></div>
+                                <span>Flows triggered - 320</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #00dc82;"></div>
+                                <span>Scorecards completed - 149</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #ff6b9d;"></div>
+                                <span>Coaching sessions logged - 508</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #c084fc;"></div>
+                                <span>Other key activity counts - 1,987</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- My Products -->
+                <div class="sidebar-section">
+                    <h3 class="section-title">My products · 6</h3>
+                    <div class="product-list">
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-info">
+                                    <div class="product-icon" style="background: #3b82f6;">L</div>
+                                    <span class="product-name">Listen</span>
+                                </div>
+                            </div>
+                            <div class="product-stats">
+                                <div>
+                                    <div class="product-stat-label">Users Active</div>
+                                    <div class="product-stat-label" style="font-size: 11px; color: #999;">Last 30d</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="product-stat-value">245</div>
+                                    <span class="delta positive" style="font-size: 12px;">+12%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-info">
+                                    <div class="product-icon" style="background: #ff6b9d;">A</div>
+                                    <span class="product-name">Act</span>
+                                </div>
+                            </div>
+                            <div class="product-stats">
+                                <div>
+                                    <div class="product-stat-label">Users Active</div>
+                                    <div class="product-stat-label" style="font-size: 11px; color: #999;">Last 30d</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="product-stat-value">180</div>
+                                    <span class="delta negative" style="font-size: 12px;">-4%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-info">
+                                    <div class="product-icon" style="background: #ff6b9d;">AA</div>
+                                    <span class="product-name">Act Admin</span>
+                                </div>
+                            </div>
+                            <div class="product-stats">
+                                <div>
+                                    <div class="product-stat-label">Users Active</div>
+                                    <div class="product-stat-label" style="font-size: 11px; color: #999;">Last 30d</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="product-stat-value">52</div>
+                                    <span class="delta positive" style="font-size: 12px;">+6%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-info">
+                                    <div class="product-icon" style="background: #c084fc;">L</div>
+                                    <span class="product-name">Learn</span>
+                                </div>
+                            </div>
+                            <div class="product-stats">
+                                <div>
+                                    <div class="product-stat-label">Users Active</div>
+                                    <div class="product-stat-label" style="font-size: 11px; color: #999;">Last 30d</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="product-stat-value">325</div>
+                                    <span class="delta positive" style="font-size: 12px;">+18%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-info">
+                                    <div class="product-icon" style="background: #00dc82;">M</div>
+                                    <span class="product-name">Mojo 2.0</span>
+                                </div>
+                            </div>
+                            <div class="product-stats">
+                                <div>
+                                    <div class="product-stat-label">Users Active</div>
+                                    <div class="product-stat-label" style="font-size: 11px; color: #999;">Last 30d</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="product-stat-value">110</div>
+                                    <span class="delta positive" style="font-size: 12px;">+9%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-header">
+                                <div class="product-info">
+                                    <div class="product-icon" style="background: #c084fc;">M</div>
+                                    <span class="product-name">Mojo</span>
+                                </div>
+                            </div>
+                            <div class="product-stats">
+                                <div>
+                                    <div class="product-stat-label">Users Active</div>
+                                    <div class="product-stat-label" style="font-size: 11px; color: #999;">Last 30d</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="product-stat-value">410</div>
+                                    <span class="delta negative" style="font-size: 12px;">-2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Release Notes -->
+                <div class="sidebar-section">
+                    <h3 class="section-title">Release Notes</h3>
+                    <div class="release-note">
+                        <div class="release-note-header">
+                            <div class="product-icon" style="background: #00dc82; width: 24px; height: 24px; font-size: 12px;">M</div>
+                            <div class="release-note-title">Product Updates: Customisable Screens & New Menu Designs for Act</div>
+                            <div class="release-note-badge"></div>
+                        </div>
+                        <div class="release-note-description">
+                            A new release update went live last Friday, bringing bug fixes and new features.
+                        </div>
+                    </div>
+                    <div class="view-all">View update</div>
+                </div>
+
+                <!-- Knowledge Hub -->
+                <div class="sidebar-section">
+                    <h3 class="section-title">Knowledge hub</h3>
+                    <div style="margin-bottom: 24px;">
+                        <div style="font-size: 12px; font-weight: 600; color: #4d4d4d; margin-bottom: 12px;">Getting Started</div>
+                        <div class="knowledge-item">
+                            <div class="knowledge-title">Introduction to MOJO-CX</div>
+                            <div class="knowledge-meta">Article · 10 May 2025</div>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="knowledge-title">Setting Up Your Account</div>
+                            <div class="knowledge-meta">Video · 12 May 2025</div>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="knowledge-title">Understanding MOJO-CX Features</div>
+                            <div class="knowledge-meta">Article · 31 May 2025</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-size: 12px; font-weight: 600; color: #4d4d4d; margin-bottom: 12px;">User Guides</div>
+                        <div class="knowledge-item">
+                            <div class="knowledge-title">Managing Users & Roles</div>
+                            <div class="knowledge-meta">Interactive · 25 Apr 2025</div>
+                        </div>
+                        <div class="knowledge-item">
+                            <div class="knowledge-title">Customizing Your Dashboard</div>
+                            <div class="knowledge-meta">Article · 12 May 2025</div>
+                        </div>
+                    </div>
+                    <div class="view-all">View all</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-link">
+            <span>English (US)</span>
+            <span>▼</span>
+        </div>
+        <div style="width: 1px; height: 21px; background: #ebebeb;"></div>
+        <div class="footer-link">
+            <span>❓</span>
+            <span>Need help</span>
+        </div>
+    </div>
+</body>
+</html>
